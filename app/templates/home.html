@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudVault | Cloud-Based File Storage</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: white;
+            background:
+                radial-gradient(circle at top left, #243b80 0%, transparent 40%),
+                radial-gradient(circle at bottom right, #172b65 0%, transparent 45%),
+                linear-gradient(135deg, #07152e, #10275a, #07152e);
+        }
+
+        nav {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #69b7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #dce7ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #69b7ff;
+        }
+
+        .nav-register {
+            padding: 10px 22px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #368cff, #6559e8);
+            color: white !important;
+        }
+
+        .hero {
+            min-height: 520px;
+            padding: 90px 8% 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 8px 17px;
+            border: 1px solid rgba(105,183,255,0.4);
+            border-radius: 30px;
+            color: #91caff;
+            background: rgba(105,183,255,0.08);
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 57px);
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #69b7ff;
+        }
+
+        .hero p {
+            color: #bdcce9;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #368cff, #6559e8);
+            color: white;
+            box-shadow: 0 8px 25px rgba(54,140,255,0.25);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-card {
+            width: 310px;
+            min-height: 270px;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 22px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .cloud-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            font-size: 13px;
+            color: #bdcce9;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .features {
+            padding: 35px 8% 85px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .features > p {
+            color: #bdcce9;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 30px 25px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(105,183,255,0.5);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #bdcce9;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #aabbdc;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 65px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            nav {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .hero, .features {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Cloud<span>Vault</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-register">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tagline">☁️ YOUR FILES, SECURELY IN THE CLOUD</div>
+
+            <h1>
+                Store, Manage &<br>
+                Share Your Files<br>
+                <span>Anywhere.</span>
+            </h1>
+
+            <p>
+                Experience simple and secure cloud-based file storage.
+                Upload your documents, access them whenever you need,
+                and share files easily with secure links.
+            </p>
+
+            <div class="buttons">
+                <a href="/register" class="btn btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="/login" class="btn btn-secondary">
+                    Login to Account
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+            <div class="cloud-icon">☁️</div>
+
+            <h3>Your Cloud. Your Files.</h3>
+
+            <p>
+                Keep your important files organized and accessible
+                with cloud storage powered by Amazon S3.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>Everything You Need</h2>
+
+        <p>
+            Powerful features to make file management easier.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Storage</h3>
+                <p>
+                    Store your files in Amazon S3 with private
+                    bucket access and protected user accounts.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📁</div>
+                <h3>Easy File Management</h3>
+                <p>
+                    Upload, download and manage your files
+                    through a simple and user-friendly dashboard.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>File Sharing</h3>
+                <p>
+                    Generate temporary secure sharing links
+                    to make file sharing convenient.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 CloudVault | Cloud-Based File Storage & Sharing System
+    </footer>
+
+</body>
+</html>

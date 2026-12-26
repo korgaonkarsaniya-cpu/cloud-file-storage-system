@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share File - Cloud Storage</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(circle at top left, #102b60, #030814 75%);
+            color: #e6efff;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 650px;
+            padding: 35px;
+            background: #071329;
+            border: 1px solid #244b88;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #60a5fa;
+            margin-top: 0;
+        }
+
+        p {
+            color: #b7c9e8;
+            line-height: 1.6;
+        }
+
+        .share-url {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            background: #101f3b;
+            border: 1px solid #315b99;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+        }
+
+        button, .back {
+            display: inline-block;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(120deg, #1e4fd8, #3b82f6);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back {
+            margin-top: 20px;
+            background: #142b50;
+            border: 1px solid #315b99;
+        }
+
+        .warning {
+            color: #fbbf24;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        #copyStatus {
+            color: #86efac;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+
+        <h1>File Share Link</h1>
+
+        <p>
+            Your temporary sharing link for:
+            <strong>{{ filename }}</strong>
+        </p>
+
+        <p>Copy this link and send it to the recipient.</p>
+
+        <input
+            type="text"
+            id="shareUrl"
+            class="share-url"
+            value="{{ share_url }}"
+            readonly
+        >
+
+        <button type="button" onclick="copyShareLink()">
+            Copy Share Link
+        </button>
+
+        <p id="copyStatus"></p>
+
+        <p class="warning">
+            Important: Anyone with this link can download the file.
+            The link expires in {{ expiry_minutes }} minutes.
+        </p>
+
+        <a href="{{ url_for('auth.dashboard') }}" class="back">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+        function copyShareLink() {
+            const input = document.getElementById("shareUrl");
+
+            navigator.clipboard.writeText(input.value)
+                .then(function () {
+                    document.getElementById("copyStatus").textContent =
+                        "Share link copied successfully!";
+                })
+                .catch(function () {
+                    input.select();
+                    document.execCommand("copy");
+
+                    document.getElementById("copyStatus").textContent =
+                        "Share link copied!";
+                });
+        }
+    </script>
+</body>
+</html>

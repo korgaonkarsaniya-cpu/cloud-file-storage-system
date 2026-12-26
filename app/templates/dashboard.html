@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Storage Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 10%, #0a1a3a, #030814 80%);
+            color: #e6efff;
+            padding: 2.5rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 460px;
+            height: 460px;
+            background: #1e4fd8;
+            top: -160px;
+            left: -140px;
+        }
+
+        body::after {
+            width: 420px;
+            height: 420px;
+            background: #3b82f6;
+            bottom: -160px;
+            right: -120px;
+        }
+
+        .dashboard {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #1e4fd8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.35);
+            margin-bottom: 0.4rem;
+        }
+
+        .welcome {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #cfe1ff;
+            margin-bottom: 0.3rem;
+        }
+
+        .welcome span {
+            color: #60a5fa;
+        }
+
+        .subtitle {
+            font-size: 0.98rem;
+            color: #8aa4cc;
+        }
+
+        .card {
+            background: rgba(6, 14, 30, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 32px;
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow:
+                0 24px 50px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(59, 130, 246, 0.2) inset,
+                0 0 40px rgba(30, 79, 216, 0.2);
+            margin-bottom: 1.8rem;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover {
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(59, 130, 246, 0.35) inset,
+                0 0 55px rgba(30, 79, 216, 0.32);
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #cfe1ff;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #60a5fa, #1e4fd8);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+        }
+
+        /* UPLOAD FORM */
+
+        .upload-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .file-input-wrapper {
+            flex: 1 1 260px;
+            position: relative;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.95rem;
+            color: #cfe1ff;
+            background: rgba(10, 20, 40, 0.85);
+            border: 1px dashed rgba(59, 130, 246, 0.5);
+            border-radius: 16px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        input[type="file"]:hover {
+            border-color: #3b82f6;
+            background: rgba(15, 30, 60, 0.95);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+        }
+
+        input[type="file"]::file-selector-button {
+            margin-right: 1rem;
+            padding: 0.55rem 1.1rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #1e3a8a, #1e4fd8, #3b82f6);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .upload-button {
+            padding: 0.95rem 1.8rem;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(120deg, #1e3a8a, #1e4fd8, #3b82f6);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            box-shadow: 0 12px 26px rgba(30, 79, 216, 0.5);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 22px 34px rgba(30, 79, 216, 0.65);
+        }
+
+        /* ACTIVITY HISTORY */
+
+        .activity-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.2rem;
+        }
+
+        .activity-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.3rem;
+            border-radius: 40px;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.5);
+            color: #ddd6fe;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .activity-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 20px;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: separate;
+            border-spacing: 0 0.6rem;
+            table-layout: auto;
+        }
+
+        th {
+            text-align: left;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7ea2d8;
+            padding: 0.7rem 1rem;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1rem;
+            background: rgba(12, 24, 48, 0.8);
+            border-top: 1px solid rgba(59, 130, 246, 0.18);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.18);
+            color: #d9e6ff;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tr td:first-child {
+            border-left: 1px solid rgba(59, 130, 246, 0.18);
+            border-radius: 14px 0 0 14px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        tr td:last-child {
+            border-right: 1px solid rgba(59, 130, 246, 0.18);
+            border-radius: 0 14px 14px 0;
+        }
+
+        tr:hover td {
+            background: rgba(30, 79, 216, 0.22);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-cell {
+            min-width: 330px;
+            width: 38%;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+
+        .action-buttons form {
+            display: inline-flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 85px;
+            padding: 0.55rem 1rem;
+            border-radius: 40px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .download-button {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #cfe1ff;
+        }
+
+        .download-button:hover {
+            background: rgba(59, 130, 246, 0.35);
+            border-color: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .share-button {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            color: #bbf7d0;
+        }
+
+        .share-button:hover {
+            background: rgba(34, 197, 94, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .delete-button {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+        }
+
+        .delete-button:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            color: #8aa4cc;
+            font-size: 1rem;
+            background: rgba(10, 20, 40, 0.5);
+            border-radius: 20px;
+            border: 1px dashed rgba(59, 130, 246, 0.3);
+        }
+
+        /* LOGOUT */
+
+        .logout-row {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #cfe1ff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(59, 130, 246, 0.28);
+            border-color: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1.8rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .welcome {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 1.4rem 1.2rem;
+                border-radius: 26px;
+            }
+
+            .upload-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .file-input-wrapper {
+                flex: 1 1 auto;
+            }
+
+            .upload-button {
+                width: 100%;
+            }
+
+            .activity-row {
+                justify-content: flex-start;
+            }
+        }
+        .logout-btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border-radius: 60px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #cfe1ff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(59, 130, 246, 0.28);
+    border-color: #3b82f6;
+    color: white;
+    transform: translateY(-3px);
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>Cloud File Storage System</h1>
+
+            <p class="welcome">
+                Welcome, <span>{{ current_user.username }}</span>!
+            </p>
+
+            <p class="subtitle">
+                Upload and manage your cloud files.
+            </p>
+
+        </div>
+
+        <!-- UPLOAD CARD -->
+
+        <div class="card">
+
+            <h3>Upload a File</h3>
+
+            <form class="upload-form"
+                  action="{{ url_for('auth.upload') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- CSRF TOKEN -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" required>
+                </div>
+
+                <button type="submit" class="upload-button">
+                    Upload to Cloud
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- FILES CARD -->
+
+        <div class="card">
+
+            <h3>My Uploaded Files</h3>
+
+            <div class="activity-row">
+
+                <a href="{{ url_for('auth.activity_history') }}"
+                   class="activity-link">
+                    View Activity History
+                </a>
+
+            </div>
+
+            {% if files %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Filename</th>
+                                <th>Size</th>
+                                <th>Uploaded At</th>
+                                <th class="action-cell">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for file in files %}
+
+                                <tr>
+
+                                    <td>{{ file.filename }}</td>
+
+                                    <td>
+                                        {{ "%.2f"|format(file.file_size / 1024) }} KB
+                                    </td>
+
+                                    <td>
+                                        {{ file.uploaded_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                                    </td>
+
+                                    <td class="action-cell">
+
+                                        <div class="action-buttons">
+
+                                            <!-- DOWNLOAD -->
+
+                                            <a href="{{ url_for('auth.download', file_id=file.id) }}"
+                                               class="download-button">
+                                                Download
+                                            </a>
+
+                                            <!-- SHARE -->
+
+                                            <form action="{{ url_for('auth.share_file', file_id=file.id) }}"
+                                                  method="POST">
+
+                                                <!-- CSRF TOKEN -->
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                                <button type="submit" class="share-button">
+                                                    Share
+                                                </button>
+
+                                            </form>
+
+                                            <!-- DELETE -->
+
+                                            <form action="{{ url_for('auth.delete_file', file_id=file.id) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Are you sure you want to permanently delete this file?');">
+
+                                                <!-- CSRF TOKEN -->
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                                <button type="submit" class="delete-button">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    No files uploaded yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- LOGOUT -->
+
+        <div class="logout-row">
+
+    <form action="{{ url_for('auth.logout') }}" method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <button type="submit" class="logout-btn">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+    </div>
+
+</body>
+</html>

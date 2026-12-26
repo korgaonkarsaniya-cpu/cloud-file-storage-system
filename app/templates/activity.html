@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 10px 18px;
+            margin-bottom: 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .activity-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 18px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .action {
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .details {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .timestamp {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Activity History</h1>
+
+    <p class="subtitle">
+        View your recent account and file activities.
+    </p>
+
+    <a href="{{ url_for('auth.dashboard') }}" class="back-button">
+        Back to Dashboard
+    </a>
+
+    {% if activities %}
+
+        {% for activity in activities %}
+
+            <div class="activity-card">
+
+                <div class="activity-header">
+
+                    <span class="action">
+                        {{ activity.action }}
+                    </span>
+
+                    <span class="timestamp">
+                        {{ activity.timestamp.strftime('%d %b %Y, %I:%M %p') }}
+                    </span>
+
+                </div>
+
+                <div class="details">
+                    {{ activity.details }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No activities recorded yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
