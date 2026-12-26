@@ -183,3 +183,24 @@ Developed as part of a Cloud Computing internship project.
 ## License
 
 This project is available for educational and learning purposes.
+
+
+## Application Screenshots
+
+### 1. Home Page
+![alt text](<Screenshot 2026-12-26 114840.png>)
+![alt text](<Screenshot 2026-12-26 115039.png>)
+
+### 2. Login Page
+![alt text](<Screenshot 2026-12-26 115050.png>)
+![alt text](<Screenshot 2026-12-26 115110-1.png>)
+
+### 3. Dashboard
+![alt text](<Screenshot 2026-12-26 115321.png>)
+![alt text](<Screenshot 2026-12-26 120048.png>)
+
+### 4. File Sharing
+![alt text](<Screenshot 2026-12-26 120048-1.png>)
+
+### 5. Activity History
+![alt text](<Screenshot 2026-12-26 120126.png>)
