@@ -207,8 +207,8 @@ This project is available for educational and learning purposes.
 
 ![Dashboard Files View](screenshots/dashboard-files.png)
 
-### 5. File Sharing
-![File Sharing](screenshots/file-sharing.webp) 
+### 7. File Sharing
+![CloudVault File Sharing](screenshots/file-sharing.png)
 
 ### 6. Activity History
 ![CloudVault Activity History](screenshots/activity-history.png)
