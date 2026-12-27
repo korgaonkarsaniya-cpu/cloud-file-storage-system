@@ -184,23 +184,28 @@ Developed as part of a Cloud Computing internship project.
 
 This project is available for educational and learning purposes.
 
-
 ## Application Screenshots
 
 ### 1. Home Page
-![alt text](<Screenshot 2026-12-26 114840.png>)
-![alt text](<Screenshot 2026-12-26 115039.png>)
+![CloudVault Home Page](screenshots/home.png)
 
-### 2. Login Page
-![alt text](<Screenshot 2026-12-26 115050.png>)
-![alt text](<Screenshot 2026-12-26 115110-1.png>)
+### 2. Application Features
+![CloudVault Features](screenshots/features.png)
 
-### 3. Dashboard
-![alt text](<Screenshot 2026-12-26 115321.png>)
-![alt text](<Screenshot 2026-12-26 120048.png>)
+### 3. User Registration
+![CloudVault Registration](screenshots/register.png)
 
-### 4. File Sharing
-![alt text](<Screenshot 2026-12-26 120048-1.png>)
+### 4. Login
+![CloudVault Login](screenshots/login.png)
 
-### 5. Activity History
-![alt text](<Screenshot 2026-12-26 120126.png>)
+![CloudVault Login - Additional View](screenshots/login-extra.png)
+
+### 5. Dashboard
+![Empty Dashboard](screenshots/dashboard-empty.png)
+
+![Dashboard with Uploaded File](screenshots/dashboard-uploaded.png)
+
+![Dashboard Files View](screenshots/dashboard-files.png)
+
+### 6. Activity History
+![CloudVault Activity History](screenshots/activity-history.png)
